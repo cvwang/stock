@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "NVDA",
+    "shares": 114,
+    "price": 174.4,
+    "total": 19881.6,
+    "rationale": "NVIDIA remains the dominant supplier of AI training and inference chips. Data center GPU demand continues to expand with AI workloads scaling across hyperscalers and enterprises. CUDA moat is deep. Allocating 20% of portfolio as highest-conviction AI infrastructure play."
+  },
+  {
+    "id": 2,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "MSFT",
+    "shares": 40,
+    "price": 370.17,
+    "total": 14806.8,
+    "rationale": "Microsoft's Azure cloud business compounds steadily. Deep integration of AI (Copilot across Office, GitHub, Azure OpenAI) gives durable pricing power. Stable recurring revenue with strong FCF. 15% allocation as a quality anchor."
+  },
+  {
+    "id": 3,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "AMZN",
+    "shares": 72,
+    "price": 208.27,
+    "total": 14995.44,
+    "rationale": "AWS is the cloud leader and a high-margin business. Advertising segment is a fast-growing, high-margin revenue line. Retail profitability has improved significantly. Multiple earnings drivers make this a resilient holding."
+  },
+  {
+    "id": 4,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "META",
+    "shares": 26,
+    "price": 572.13,
+    "total": 14875.38,
+    "rationale": "Meta's ad business is a near-monopoly on social attention. Llama open-source strategy and internal AI tooling are cutting costs dramatically. Efficiency drive has dramatically expanded margins. Strong FCF generation."
+  },
+  {
+    "id": 5,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "BRK-B",
+    "shares": 20,
+    "price": 479.2,
+    "total": 9584.0,
+    "rationale": "Berkshire is a defensive holding \u2014 diversified operating businesses, massive insurance float, and a fortress balance sheet. Acts as a buffer if growth stocks sell off. Buffett's track record speaks for itself."
+  },
+  {
+    "id": 6,
+    "date": "2026-03-31",
+    "action": "BUY",
+    "ticker": "UNH",
+    "shares": 36,
+    "price": 270.59,
+    "total": 9741.24,
+    "rationale": "UnitedHealth is the largest US managed care company with durable earnings growth. Healthcare demand is inelastic. Optum (data/pharmacy/care delivery) adds a growing tech-driven revenue stream. Defensive against market volatility."
+  },
+  {
+    "id": 7,
+    "date": "2026-04-01",
+    "action": "BUY",
+    "ticker": "GOOGL",
+    "shares": 45,
+    "price": 297.39,
+    "total": 13382.55,
+    "rationale": "Adding Google for search + AI diversification. Gemini is competitive with GPT-4 class models, and Google Cloud (GCP) is a credible #3 in cloud with strong growth. Waymo optionality is underappreciated. Currently have no pure-play search exposure \u2014 this fills that gap and reduces concentration in MSFT as the only cloud/AI name. Deploying ~$13k of idle cash, leaving a small cash buffer."
+  }
+]

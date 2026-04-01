@@ -1,0 +1,50 @@
+{
+  "starting_capital": 100000.0,
+  "cash": 2732.99,
+  "positions": {
+    "NVDA": {
+      "shares": 114,
+      "avg_cost": 174.4,
+      "current_price": 175.75,
+      "last_updated": "2026-04-01"
+    },
+    "MSFT": {
+      "shares": 40,
+      "avg_cost": 370.17,
+      "current_price": 369.37,
+      "last_updated": "2026-04-01"
+    },
+    "AMZN": {
+      "shares": 72,
+      "avg_cost": 208.27,
+      "current_price": 210.57,
+      "last_updated": "2026-04-01"
+    },
+    "META": {
+      "shares": 26,
+      "avg_cost": 572.13,
+      "current_price": 579.23,
+      "last_updated": "2026-04-01"
+    },
+    "BRK-B": {
+      "shares": 20,
+      "avg_cost": 479.2,
+      "current_price": 478.5,
+      "last_updated": "2026-04-01"
+    },
+    "UNH": {
+      "shares": 36,
+      "avg_cost": 270.59,
+      "current_price": 273.98,
+      "last_updated": "2026-04-01"
+    },
+    "GOOGL": {
+      "shares": 45,
+      "avg_cost": 297.39,
+      "current_price": 297.39,
+      "last_updated": "2026-04-01"
+    }
+  },
+  "realized_pnl": 0.0,
+  "closed_positions": []
+}

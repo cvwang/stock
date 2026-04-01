@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude's Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3a;
+      --text: #e8eaf0;
+      --muted: #8b8fa8;
+      --accent: #6c63ff;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, #6c63ff, #a78bfa);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; color: #fff;
+    }
+    h1 { font-size: 18px; font-weight: 600; }
+    .subtitle { font-size: 12px; color: var(--muted); }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .last-updated { font-size: 12px; color: var(--muted); }
+
+    .refresh-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .refresh-btn:hover { opacity: 0.85; }
+    .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
+
+    /* Summary cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .card-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .accent { color: var(--accent); }
+
+    .total-card { border-color: var(--accent); }
+
+    /* Positions table */
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: #1f2230;
+      padding: 11px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    thead th.right { text-align: right; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody tr:hover { background: #1f2230; }
+    td { padding: 13px 16px; vertical-align: middle; }
+    td.right { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .ticker-badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .company-name { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    .pnl-positive { color: var(--green); font-weight: 600; }
+    .pnl-negative { color: var(--red); font-weight: 600; }
+    .pnl-zero { color: var(--muted); }
+
+    .badge-up { background: rgba(34,197,94,0.12); color: var(--green); padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .badge-dn { background: rgba(239,68,68,0.12); color: var(--red); padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+
+    /* Decision log */
+    .decisions { display: flex; flex-direction: column; gap: 14px; }
+
+    .decision-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .decision-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .decision-action {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 3px 10px; border-radius: 5px;
+    }
+    .action-buy  { background: rgba(34,197,94,0.15); color: var(--green); }
+    .action-sell { background: rgba(239,68,68,0.15); color: var(--red); }
+    .decision-meta { font-size: 12px; color: var(--muted); }
+    .decision-rationale { font-size: 13px; line-height: 1.6; color: #c8cadb; }
+
+    .loading { text-align: center; padding: 40px; color: var(--muted); }
+    .error-msg { color: var(--red); font-size: 13px; padding: 8px 0; }
+
+    .spinner {
+      display: inline-block; width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .progress-bar-wrap { background: var(--border); border-radius: 4px; height: 4px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #a78bfa); border-radius: 4px; transition: width 0.5s; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="logo">C</div>
+    <div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <h1>Claude's Portfolio</h1>
+        <span style="font-size:11px;background:rgba(108,99,255,0.2);color:var(--accent);padding:2px 8px;border-radius:4px">PAPER</span>
+      </div>
+      <div class="subtitle">AI-managed paper trading · Started 2026-03-31 · $100,000</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="last-updated" id="lastUpdated">—</span>
+    <button class="refresh-btn" id="refreshBtn" onclick="refreshPrices()">
+      <span id="refreshIcon">&#8635;</span> Refresh Prices
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Summary cards -->
+  <div class="cards" id="cards">
+    <div class="loading">Loading portfolio...</div>
+  </div>
+
+  <!-- Positions -->
+  <div class="section-title">Open Positions</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th class="right">Shares</th>
+          <th class="right">Avg Cost</th>
+          <th class="right">Current</th>
+          <th class="right">Market Value</th>
+          <th class="right">Unrealized P&amp;L</th>
+          <th class="right">Return</th>
+        </tr>
+      </thead>
+      <tbody id="positionsBody">
+        <tr><td colspan="7" class="loading">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Allocation bar -->
+  <div id="allocationSection" style="display:none;margin-bottom:28px">
+    <div class="section-title">Portfolio Allocation</div>
+    <div id="allocationBars" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <!-- Decision log -->
+  <div class="section-title">Decision Log</div>
+  <div id="decisionsContainer">
+    <div class="loading">Loading decisions...</div>
+  </div>
+</main>
+
+<script>
+const fmt = (n) => n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtK = (n) => n >= 1000 ? `$${(n/1000).toFixed(1)}k` : `$${fmt(n)}`;
+const sign = (n) => n >= 0 ? "+" : "";
+const pnlClass = (n) => n > 0 ? "pnl-positive" : n < 0 ? "pnl-negative" : "pnl-zero";
+const pnlBadge = (n) => n >= 0 ? `<span class="badge-up">+${Math.abs(n).toFixed(2)}%</span>` : `<span class="badge-dn">-${Math.abs(n).toFixed(2)}%</span>`;
+
+async function loadPortfolio() {
+  const res = await fetch("/api/portfolio");
+  const data = await res.json();
+
+  // Cards
+  const totalReturn = data.total_return_pct;
+  const returnColor = totalReturn >= 0 ? "green" : "red";
+  document.getElementById("cards").innerHTML = `
+    <div class="card total-card">
+      <div class="card-label">Total Portfolio Value</div>
+      <div class="card-value accent">$${fmt(data.total_value)}</div>
+      <div class="card-sub">Started with $${fmt(data.starting_capital)}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Total Return</div>
+      <div class="card-value ${returnColor}">${sign(totalReturn)}${totalReturn.toFixed(2)}%</div>
+      <div class="card-sub ${pnlClass(data.total_pnl)}">${sign(data.total_pnl)}$${fmt(Math.abs(data.total_pnl))}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Unrealized P&L</div>
+      <div class="card-value ${pnlClass(data.unrealized_pnl)}">${sign(data.unrealized_pnl)}$${fmt(Math.abs(data.unrealized_pnl))}</div>
+      <div class="card-sub">Open positions</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Realized P&L</div>
+      <div class="card-value ${pnlClass(data.realized_pnl)}">${sign(data.realized_pnl)}$${fmt(Math.abs(data.realized_pnl))}</div>
+      <div class="card-sub">Closed trades</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Cash Available</div>
+      <div class="card-value">$${fmt(data.cash)}</div>
+      <div class="card-sub">${((data.cash / data.total_value)*100).toFixed(1)}% of portfolio</div>
+    </div>
+  `;
+
+  // Positions table
+  const tbody = document.getElementById("positionsBody");
+  if (!data.positions.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">No open positions</td></tr>`;
+  } else {
+    tbody.innerHTML = data.positions.map(p => `
+      <tr>
+        <td>
+          <div><span class="ticker-badge">${p.ticker}</span></div>
+          <div class="company-name">${p.name}</div>
+        </td>
+        <td class="right">${p.shares}</td>
+        <td class="right">$${fmt(p.avg_cost)}</td>
+        <td class="right">$${fmt(p.current_price)}</td>
+        <td class="right">$${fmt(p.market_value)}</td>
+        <td class="right ${pnlClass(p.pnl)}">${sign(p.pnl)}$${fmt(Math.abs(p.pnl))}</td>
+        <td class="right">${pnlBadge(p.pnl_pct)}</td>
+      </tr>
+    `).join("");
+  }
+
+  // Allocation bars
+  const totalPositionValue = data.positions.reduce((s, p) => s + p.market_value, 0);
+  const allItems = [
+    ...data.positions.map(p => ({label: p.ticker, value: p.market_value, color: "var(--accent)"})),
+    {label: "Cash", value: data.cash, color: "#4b5563"}
+  ];
+  const allBars = document.getElementById("allocationBars");
+  allBars.innerHTML = allItems.map(item => {
+    const pct = (item.value / data.total_value * 100).toFixed(1);
+    return `
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span>${item.label}</span>
+          <span style="color:var(--muted)">${pct}% · $${fmt(item.value)}</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width:${pct}%;background:${item.color}"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("allocationSection").style.display = "block";
+
+  // Update timestamp
+  const ts = data.positions.length ? data.positions[0].last_updated : "—";
+  document.getElementById("lastUpdated").textContent = `Prices as of ${ts}`;
+}
+
+async function loadDecisions() {
+  const res = await fetch("/api/decisions");
+  const decisions = await res.json();
+  const container = document.getElementById("decisionsContainer");
+  container.innerHTML = `<div class="decisions">${decisions.map(d => `
+    <div class="decision-card">
+      <div class="decision-header">
+        <span class="decision-action action-${d.action.toLowerCase()}">${d.action}</span>
+        <span class="ticker-badge">${d.ticker}</span>
+        <span class="decision-meta">${d.shares} shares @ $${fmt(d.price)} · Total $${fmt(d.total)}</span>
+        <span class="decision-meta" style="margin-left:auto">${d.date}</span>
+      </div>
+      <div class="decision-rationale">${d.rationale}</div>
+    </div>
+  `).join("")}</div>`;
+}
+
+async function refreshPrices() {
+  const btn = document.getElementById("refreshBtn");
+  const icon = document.getElementById("refreshIcon");
+  btn.disabled = true;
+  icon.innerHTML = '<span class="spinner"></span>';
+  try {
+    const res = await fetch("/api/refresh", {method: "POST"});
+    const data = await res.json();
+    await loadPortfolio();
+    document.getElementById("lastUpdated").textContent = `Prices as of ${data.as_of}`;
+  } catch (e) {
+    alert("Failed to refresh prices: " + e);
+  }
+  btn.disabled = false;
+  icon.innerHTML = "&#8635;";
+}
+
+async function init() {
+  await Promise.all([loadPortfolio(), loadDecisions()]);
+}
+
+init();
+</script>
+</body>
+</html>
